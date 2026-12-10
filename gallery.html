@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe7">
+  <title>Gallery — A little beginning</title>
+  <style>
+    :root { color-scheme:light;--paper:#f4efe7;--ink:#222b27;--muted:#77796f;--green:#486b55;--line:rgba(34,43,39,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0;min-height:100svh;color:var(--ink);background:var(--paper);font-family:"Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:28px 0; }
+    body::before { content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"); }
+    .orb { position:fixed;width:min(68vw,680px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#e4e4ca 0,#d9dfcc 38%,#c7d4c3 70%,#b5c7b7 100%);filter:saturate(.72);top:50%;left:50%;transform:translate(-50%,-50%);animation:breathe 9s ease-in-out infinite alternate; }
+    .orb::after { content:"";position:absolute;inset:8%;border:1px solid rgba(255,255,255,.48);border-radius:inherit; }
+    .card { position:relative;width:min(900px,calc(100% - 40px));padding:clamp(28px,6vw,58px);background:rgba(250,248,242,.78);border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 90px rgba(49,62,48,.12),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px);animation:arrive .9s cubic-bezier(.2,.75,.25,1) both; }
+    .eyebrow,.footer { display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);font-size:11px;letter-spacing:.17em;text-transform:uppercase; }
+    .mark { display:flex;align-items:center;gap:9px; }.mark i { width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px rgba(72,107,85,.12); }
+    .nav { display:flex;gap:22px; }.nav a { color:inherit;text-decoration:none;transition:color .2s ease; }.nav a:hover,.nav a[aria-current="page"] { color:var(--green); }
+    main { padding:42px 0 34px; }.kicker { margin:0 0 12px;color:var(--green);font-size:11px;letter-spacing:.18em;text-transform:uppercase; }
+    h1 { margin:0;font:400 clamp(54px,9vw,84px)/.94 Georgia,"Times New Roman",serif;letter-spacing:-.075em; } h1 span { color:var(--green);font-style:italic; }
+    .intro { margin:18px 0 30px;color:#686d64;font:16px/1.6 Georgia,serif; }
+    .grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px; }
+    figure { margin:0; }.art { position:relative;aspect-ratio:1.18;overflow:hidden;border:1px solid rgba(34,43,39,.08); }
+    .art::before,.art::after { content:"";position:absolute; }
+    .art.sunrise { background:linear-gradient(155deg,#e9d9b7,#d2b787 54%,#8c9a76); }
+    .sunrise::before { width:38%;aspect-ratio:1;border-radius:50%;background:#f5e9ca;left:31%;top:19%;box-shadow:0 0 38px rgba(255,240,197,.7); }
+    .sunrise::after { left:-10%;right:-10%;height:39%;bottom:-3%;border-radius:50% 50% 0 0;background:linear-gradient(160deg,#84937a,#536d5b); }
+    .art.still-life { background:linear-gradient(135deg,#e9dfd0,#d3c3ac); }
+    .still-life::before { width:34%;height:53%;left:33%;bottom:10%;border-radius:45% 45% 12% 12%;background:linear-gradient(90deg,#9f795f,#c69b76 48%,#87674f);box-shadow:0 12px 20px rgba(56,44,30,.15); }
+    .still-life::after { width:25%;height:30%;left:38%;top:14%;border-radius:50% 50% 45% 45%;background:#78856a;transform:rotate(-13deg);box-shadow:24px 12px 0 -8px #9ca17a,-18px 15px 0 -9px #63775e; }
+    .art.tide { background:linear-gradient(165deg,#c4d2c8 0%,#9bb5aa 46%,#617f7b 100%); }
+    .tide::before { width:145%;height:56%;left:-20%;bottom:-25%;border-radius:50%;background:#e6e1ce;transform:rotate(-14deg); }
+    .tide::after { width:130%;height:42%;left:-15%;bottom:-20%;border-radius:50%;background:#79968a;transform:rotate(12deg); }
+    figcaption { padding-top:10px;color:#686d64;font:14px Georgia,serif; }
+    .footer { padding-top:20px;border-top:1px solid var(--line);letter-spacing:.1em; }
+    @keyframes arrive { from { opacity:0;transform:translateY(18px); } to { opacity:1;transform:translateY(0); } }
+    @keyframes breathe { from { transform:translate(-50%,-50%) scale(.96); } to { transform:translate(-50%,-50%) scale(1.04); } }
+    @media(max-width:600px) { .card { padding:26px; }.nav { gap:11px;font-size:9px; }.eyebrow,.footer { font-size:9px; }.grid { grid-template-columns:1fr;gap:18px; }.art { aspect-ratio:1.5; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+  <article class="card">
+    <header class="eyebrow">
+      <div class="mark"><i aria-hidden="true"></i><span>A little beginning</span></div>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="gallery.html" aria-current="page">Gallery</a></nav>
+    </header>
+    <main>
+      <p class="kicker">Collected moments</p>
+      <h1>A small<br><span>gallery.</span></h1>
+      <p class="intro">A few colors and shapes to set the mood.</p>
+      <section class="grid" aria-label="Gallery artwork">
+        <figure><div class="art sunrise" role="img" aria-label="Abstract sunrise over green hills"></div><figcaption>01 — First light</figcaption></figure>
+        <figure><div class="art still-life" role="img" aria-label="Abstract botanical still life"></div><figcaption>02 — Quiet things</figcaption></figure>
+        <figure><div class="art tide" role="img" aria-label="Abstract, overlapping ocean waves"></div><figcaption>03 — Slow tide</figcaption></figure>
+      </section>
+    </main>
+    <footer class="footer"><span>Collected with care</span><span>Three little studies&nbsp; ✳</span></footer>
+  </article>
+</body>
+</html>
